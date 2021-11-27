@@ -1,0 +1,75 @@
+# Overview
+3人麻雀用合法手生成プログラム。  
+- [mjlegal](https://github.com/yuugata/mjlegal)
+
+# Specification(BETA)
+現在、beta版仕様を検討中
+
+## Feature
+- mjaiプロトコルのクライアント(麻雀ゲーム状態更新)
+- 麻雀ゲーム状態保持
+- 合法手生成
+
+## Components
+| package | component | description |
+| --- | --- | --- |
+| mjai | MjaiClient | mjaiプロトコルのクライアント(麻雀ゲーム状態更新) |
+| mjai | MjaiLegal | 合法手をmjai形式で返す |
+| game | Client | 麻雀操作、GameStateの更新. pon , tsumo, kan, dahaiなどのメソッドを持つ |
+| game | Legal | 合法手生成 |
+| game | Config | 麻雀ルールの設定情報を保持. プリセットも提供したい(天鳳ルール、雀魂ルール) |
+| state | GameState | 麻雀ゲーム状態保持 |
+| state | PlayerState | 麻雀player状態保持 |
+| types | Tile | 麻雀牌オブジェクト |
+| types | Meld | 鳴きオブジェクト |
+| types | Action | 直前のActionをGameStateで保持する必要がある |
+| utils | MJUtil | Mahjong機能の再利用可能なラッパ. 旧hand_tool |
+| utils | TileUtil | Tile形式の変換 |
+
+## Sample code
+```python
+from mjlegal.mjai import MjaiClient
+
+# Mjai protocol client
+client = MjaiClient()
+client.update(mjai_receive_action)
+
+# Get possible actions (pattern1)
+mjailegal = MjaiLegal()
+possible_actions = mjailegal.get_possible_actions(client.game_state)
+
+# 
+legal = Legal()
+
+# A pon action is possible?
+# A furo action is possible?
+# 
+
+# A reach action is possible?
+can_declear_reach = legal.can_declear_reach(client.game_state) 
+# True or False
+
+# tiles?
+possible_dahai_tiles = legal.dahai_tiles(client.game_state) 
+# ['1m', '2m', '7z' ... ]
+
+# Feature 
+# iligal reson
+furiten_tiles = legal.furiten_tiles()
+kuikae_tiles = legal.kuikae_tiles()
+
+# iligal reason?
+mjailegal.get_iligal_reason(client.game_state, mjai_action) 
+# furiten, noten-reach, kuikae, invalid type etc...
+
+```
+
+# Plan
+以下の順序で進めるのがよいと思われる
+1. 外部公開IF(mjai.MjaiClient, mjai.MjaiLegal)だけを整えてTestableにする
+2. 既存テストを外部公開IF(mjai.MjaiClient, mjai.MjaiLegal)を使用するように変更する
+3. テストを壊さないように内部を改修する
+
+# Release
+- v0.0.1, Prototype
+- v0.1.0, Beta
