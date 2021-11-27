@@ -2,15 +2,12 @@
 3人麻雀用合法手生成プログラム。  
 - [mjlegal](https://github.com/yuugata/mjlegal)
 
-# Specification(BETA)
-現在、beta版仕様を検討中
-
-## Feature
+# Feature
 - mjaiプロトコルのクライアント(麻雀ゲーム状態更新)
 - 麻雀ゲーム状態保持
 - 合法手生成
 
-## Components
+# Components(BETA)
 | package | component | description |
 | --- | --- | --- |
 | mjai | MjaiClient | mjaiプロトコルのクライアント(麻雀ゲーム状態更新) |
@@ -26,7 +23,7 @@
 | utils | MJUtil | Mahjong機能の再利用可能なラッパ. 旧hand_tool |
 | utils | TileUtil | Tile形式の変換 |
 
-## Sample code
+# Sample code(BETA)
 ```python
 from mjlegal.mjai import MjaiClient
 
