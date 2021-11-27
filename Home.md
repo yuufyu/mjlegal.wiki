@@ -25,7 +25,7 @@
 
 # Sample code(BETA)
 ```python
-from mjlegal.mjai import MjaiClient
+from mjlegal.mjai import MjaiClient, MjaiLegal
 
 # Mjai protocol client
 client = MjaiClient()
