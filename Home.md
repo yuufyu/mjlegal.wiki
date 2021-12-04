@@ -23,6 +23,8 @@
 | utils | MJUtil | Mahjong機能の再利用可能なラッパ. 旧hand_tool |
 | utils | TileUtil | Tile形式の変換 |
 
+mjaiプロトコルの分離はしない。GameStateにもmjai特有の状態(previous action)を入れることになるため。
+
 # Sample code(BETA)
 ```python
 from mjlegal.mjai import MjaiClient, MjaiLegal
