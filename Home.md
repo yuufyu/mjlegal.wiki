@@ -19,7 +19,7 @@
   * legal.py
   * rule.py
   * state.py
-  * types.py
+  * tile.py
   * utils.py 
 ```
 
@@ -46,15 +46,12 @@
 from mjlegal.mjai import MjaiClient, MjaiLegal
 
 # Mjai protocol client
-client = MjaiClient()
+client = Client()
 client.update(mjai_receive_action)
 
 # Get possible actions (pattern1)
-mjailegal = MjaiLegal()
-possible_actions = mjailegal.get_possible_actions(client.game_state)
-
-# 
 legal = Legal()
+possible_actions = mjailegal.get_possible_actions(client.game_state)
 
 # A pon action is possible?
 # A furo action is possible?
@@ -70,12 +67,17 @@ possible_dahai_tiles = legal.dahai_tiles(client.game_state)
 
 # Feature 
 # iligal reson
-furiten_tiles = legal.furiten_tiles()
-kuikae_tiles = legal.kuikae_tiles()
+furiten_tiles = legal.furiten_tiles
+kuikae_tiles = legal.kuikae_tiles
 
 # iligal reason?
-mjailegal.get_iligal_reason(client.game_state, mjai_action) 
-# furiten, noten-reach, kuikae, invalid type etc...
+try :
+  client.receive(action)
+expect MjLegalError as e :
+  print(e.reason) # -> furiten, noten-reach, kuikae, invalid type etc...
+  if e.type == MjLegalError.FURITEN :
+    print("furiten")
+
 
 ```
 
