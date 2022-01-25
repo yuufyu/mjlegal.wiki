@@ -33,7 +33,7 @@
 | mjlegal.rule | Rule | 麻雀ルールの設定情報を保持. プリセットも提供したい(天鳳ルール、雀魂ルール) |
 | mjlegal.state | GameState | 麻雀ゲーム状態保持 |
 | mjlegal.state | PlayerState | 麻雀player状態保持 |
-| mjlegal.state | ActionState | 直前のActionをGameStateで保持する必要がある |
+| ~~mjlegal.state~~ | ~~ActionState~~ | ~~直前のActionをGameStateで保持する必要がある~~ |
 | mjlegal.tile  | Tile | 麻雀牌オブジェクト |
 | mjlegal.tile | TileUtil | Tile形式の変換 |
 | ~~mjlegal.types~~ | ~~Meld~~ | ~~鳴きオブジェクト~~ |
