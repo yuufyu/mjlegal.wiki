@@ -12,22 +12,33 @@
 - mjaiプロトコルのクライアント(麻雀ゲーム状態更新)
 - 麻雀ゲーム状態保持
 - 合法手生成
+# Module(BETA)
+```
+- mjlegal
+  * client.py
+  * legal.py
+  * rule.py
+  * state.py
+  * types.py
+  * utils.py 
+```
 
 # Components(BETA)
-| package | component | description |
+| package | class | description |
 | --- | --- | --- |
 | ~~mjai~~ | ~~MjaiClient~~ | ~~mjaiプロトコルのクライアント(麻雀ゲーム状態更新)~~ |
 | ~~mjai~~ | ~~MjaiLegal~~ | ~~合法手をmjai形式で返す~~ | 
-| game | Client | 麻雀操作、GameStateの更新. pon , tsumo, kan, dahaiなどのメソッドを持つ |
-| game | Legal | 合法手生成 |
-| game | Config | 麻雀ルールの設定情報を保持. プリセットも提供したい(天鳳ルール、雀魂ルール) |
-| state | GameState | 麻雀ゲーム状態保持 |
-| state | PlayerState | 麻雀player状態保持 |
-| state | ActionState | 直前のActionをGameStateで保持する必要がある |
-| types | Tile | 麻雀牌オブジェクト |
-| types | Meld | 鳴きオブジェクト |
-| utils | MJUtil | Mahjong機能の再利用可能なラッパ. 旧hand_tool |
-| utils | TileUtil | Tile形式の変換 |
+| mjlegal.client | Client | 麻雀操作、GameStateの更新 |
+| mjlegal.legal | Legal | 合法手生成 |
+| mjlegal.rule | Rule | 麻雀ルールの設定情報を保持. プリセットも提供したい(天鳳ルール、雀魂ルール) |
+| mjlegal.state | GameState | 麻雀ゲーム状態保持 |
+| mjlegal.state | PlayerState | 麻雀player状態保持 |
+| mjlegal.state | ActionState | 直前のActionをGameStateで保持する必要がある |
+| mjlegal.tile  | Tile | 麻雀牌オブジェクト |
+| mjlegal.tile | TileUtil | Tile形式の変換 |
+| ~~mjlegal.types~~ | ~~Meld~~ | ~~鳴きオブジェクト~~ |
+| mjlegal.utils | -(global) | Mahjong機能の再利用可能なラッパ. 旧hand_tool |
+
 
 
 # Sample code(BETA)
