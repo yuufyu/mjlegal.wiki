@@ -7,21 +7,27 @@
   * [pep8](https://pep8-ja.readthedocs.io/ja/latest/)
 - コードの簡略化
   * mjaiプロトコル依存部の分離など不要な汎用性は排除する。GameStateにもmjai特有の状態(previous action)を入れることになるため。
+- pip公開も見据えた対応
 
 # Feature
 - mjaiプロトコルのクライアント(麻雀ゲーム状態更新)
 - 麻雀ゲーム状態保持
 - 合法手生成
-# Module(BETA)
-```
-- mjlegal
+
+# Module structure(BETA)
+- mjlegal/
   * client.py
   * legal.py
   * rule.py
   * state.py
   * tile.py
-  * utils.py 
-```
+  * utils.py
+- tests/
+  * test_client.py
+  * ...
+- requirements.txt
+- setup.py
+- README.md
 
 # Components(BETA)
 | package | class | description |
