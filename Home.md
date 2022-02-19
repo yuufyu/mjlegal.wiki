@@ -2,7 +2,7 @@
 3人麻雀用合法手生成プログラム。  
 - [mjlegal](https://github.com/yuugata/mjlegal)
 
-# Requirement
+# TODO
 - コーディング規約対応
   * [pep8](https://pep8-ja.readthedocs.io/ja/latest/)
 - コードの簡略化
